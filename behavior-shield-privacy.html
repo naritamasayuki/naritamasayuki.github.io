@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー｜ふるまい検知シールド</title>
+<style>
+  body { font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.8; }
+  h1 { font-size: 24px; border-bottom: 2px solid #1a5fb4; padding-bottom: 8px; }
+  h2 { font-size: 18px; margin-top: 28px; color: #1a5fb4; }
+  .box { background: #f4f7fb; border-left: 4px solid #1a5fb4; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }
+  ul { padding-left: 22px; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 13px; color: #666; }
+</style>
+</head>
+<body>
+  <h1>プライバシーポリシー（ふるまい検知シールド）</h1>
+  <div class="box">
+    <strong>要約：</strong>ブラウザ拡張機能「ふるまい検知シールド」は、利用者の閲覧履歴、URL、ページ内容、入力情報、設定内容、ライセンス情報などのデータを<strong>一切収集・外部送信しません</strong>。すべての処理は利用者のパソコン内で完結します。
+  </div>
+
+  <h2>1. 収集しない情報と外部通信の禁止</h2>
+  <p>本拡張機能は、開発者および第三者のサーバーへ一切のデータを送信しません。<code>manifest.json</code> の Content Security Policy（CSP）において <code>connect-src 'none'</code> を指定し、拡張機能のバックグラウンド（Service Worker）および拡張機能ページ（設定・免責事項画面）からの外部ネットワーク通信を技術的に禁止しています。また、Webページ上で動作するコンテンツスクリプトにも外部サーバーと通信する処理を一切含めておりません。</p>
+
+  <h2>2. 端末内（ローカル）に保存するデータ</h2>
+  <p>本拡張機能は、動作に必要な以下の情報のみをブラウザのローカルストレージ（<code>chrome.storage.local</code>）に保存します。これらのデータは利用者の端末内にのみ存在します。</p>
+  <ul>
+    <li>免責事項への同意日時（<code>agreedAt</code>）</li>
+    <li>保護の有効／無効および判定感度の設定（<code>settings</code>）</li>
+    <li>利用者が登録したブロックルール（<code>rules</code>）および信頼するサイト（<code>allowlist</code>）</li>
+    <li>確認・ブロックの判断履歴（最新200件、<code>log</code>）</li>
+    <li>Pro 機能を利用する場合のオフライン署名ライセンスキー（<code>proLicense</code>）および保護者 PIN のハッシュ値（<code>pinLock</code>）</li>
+  </ul>
+
+  <h2>3. 権限の利用目的</h2>
+  <ul>
+    <li><strong>storage</strong>：上記ローカルデータの保存および読み込みのため。</li>
+    <li><strong>webRequest / webNavigation</strong>：短時間に複数サイトを経由する不審なリダイレクト連鎖をローカルで検知し、確認画面の判断材料として表示するため（通信内容の改変や外部送信は行いません）。</li>
+    <li><strong>downloads</strong>：二重拡張子の実行ファイルダウンロードを検知した際、一時停止して利用者に確認するため。</li>
+    <li><strong>すべてのサイトへのアクセス（http / https）</strong>：未知の詐欺サイトやフィッシングページが任意のドメインで開かれるため、ページ上での不審な API 呼び出しの保留や偽ログイン画面のローカル検査を行うため。</li>
+  </ul>
+
+  <h2>4. 第三者提供および広告・トラッキング</h2>
+  <p>本拡張機能は、データの第三者提供、広告配信、アクセス解析、トラッキングを一切行いません。</p>
+
+  <h2>5. 改定</h2>
+  <p>本ポリシーの内容を変更する場合は、本ページにて速やかに公表します。</p>
+
+  <footer>
+    最終更新日：2026年11月28日 ／ ふるまい検知シールド
+  </footer>
+</body>
+</html>
